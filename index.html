@@ -370,7 +370,7 @@ const casesDB = [
   { name: "КОРОЛЕВСКИЙ BR", price: 10000, maxOpen: 10, art: getCaseArt('#18181b', '#e11d48', 'KING BR'), drops: [d(P.urus,3400,35), d(P.divo,6500,30), d(P.chiron,12500,22), d(P.jesko,20000,10), d(P.pack,35000,3)] }
 ];
 let bal = parseInt(localStorage.getItem('br_bal'));
-if (isNaN(bal)) bal = 5000;
+if (isNaN(bal)) bal = 0;
 let inv = JSON.parse(localStorage.getItem('br_inv')) || [];
 let lastDaily = parseInt(localStorage.getItem('br_daily_ts')) || 0;
 
@@ -909,6 +909,7 @@ renderCases();
     <p style="font-size:12px; color:#aaa; margin-bottom:8px;">Курс: <b>1 TON = 55 BC</b></p>
     <input type="number" id="ton-amount" placeholder="Сумма в TON (например 1.5)" min="0.1" step="0.1">
     <div class="ton-address">UQC1emQXtpvdSFImeZhWn_uqKslCNaRinzIwm22bCFb5cQ4z</div>
+    <div id="ton-comment-box" style="margin:10px 0; padding:10px; background:#0a0a0f; border:1px solid #444; border-radius:8px; font-size:13px; text-align:center;"></div>
     <button class="btn-green" onclick="payWithTon()">Оплатить TON</button>
     <button class="btn-blue" style="background:#444;" onclick="confirmTonPayment()">✅ Я оплатил</button>
     <button class="btn-blue" style="background:#333;" onclick="document.getElementById('ton-modal').style.display='none'">Отмена</button>
@@ -926,37 +927,52 @@ function openTonModal() {
 function payWithTon() {
   const amount = parseFloat(document.getElementById('ton-amount').value) || 0;
   if (amount <= 0) { alert('Введи сумму больше 0'); return; }
-  const url = `ton://transfer/${TON_WALLET}?amount=${Math.round(amount * 1e9)}`;
-  window.open(url, '_blank');
-  alert(`Открыт кошелёк на ${amount} TON.\nОплати и нажми «Я оплатил».`);
-}
 
-let checkInterval = null;
-
-function confirmTonPayment() {
-  const amount = parseFloat(document.getElementById('ton-amount').value) || 0;
-  if (amount <= 0) { alert('Введи сумму больше 0'); return; }
-  
   const comment = "BR-" + Date.now().toString(36).toUpperCase();
-  const bc = Math.floor(amount * TON_TO_BC);
-  
   localStorage.setItem('ton_pending_comment', comment);
   localStorage.setItem('ton_pending_amount', amount);
-  localStorage.setItem('ton_pending_bc', bc);
+
+  const box = document.getElementById('ton-comment-box');
+  if (box) {
+    box.innerHTML = `⚠️ <b>Обязательно укажи комментарий к переводу:</b><br>
+      <span style="color:#ffcc00; font-size:16px;">${comment}</span><br>
+      <small style="color:#aaa;">Без этого комментария оплата не будет засчитана!</small>`;
+  }
+
+  const url = `ton://transfer/${TON_WALLET}?amount=${Math.round(amount * 1e9)}&text=${encodeURIComponent(comment)}`;
+  window.open(url, '_blank');
+}
+
+
+
+
   
-  alert(`Отправь ${amount} TON на кошелёк.\nВ комментарии укажи: ${comment}\n\nПосле оплаты нажми ОК — сайт начнёт проверку.`);
-  
+  let checkInterval = null;
+
+function confirmTonPayment() {
+  const comment = localStorage.getItem('ton_pending_comment');
+  const amount = parseFloat(localStorage.getItem('ton_pending_amount'));
+  if (!comment || !amount) {
+    alert('Сначала нажми «Оплатить TON», чтобы получить код для комментария.');
+    return;
+  }
+
+  const bc = Math.floor(amount * TON_TO_BC);
   let attempts = 0;
+
+  if (checkInterval) clearInterval(checkInterval);
   checkInterval = setInterval(async () => {
     attempts++;
     const paid = await checkTonPayment(comment, amount);
-    
+
     if (paid) {
       clearInterval(checkInterval);
       bal += bc;
       save();
       renderProfile();
       document.getElementById('ton-modal').style.display = 'none';
+      localStorage.removeItem('ton_pending_comment');
+      localStorage.removeItem('ton_pending_amount');
       alert(`✅ Оплата найдена! Начислено +${bc} BC`);
     } else if (attempts >= 30) {
       clearInterval(checkInterval);
