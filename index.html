@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK RUSSIA — Кейсы и Профиль</title>
+<style>
+  :root {
+    --bg: #070709;
+    --card: #121217;
+    --border: #282834;
+    --red: #e11d48;
+    --red-glow: rgba(225, 29, 72, 0.5);
+    --gold: #eab308;
+    --text: #f4f4f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(225, 29, 72, 0.18), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(159, 18, 57, 0.22), transparent 45%),
+      repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.06) 0, rgba(225, 29, 72, 0.06) 2px, transparent 2px, transparent 18px),
+      repeating-linear-gradient(-45deg, rgba(225, 29, 72, 0.06) 0, rgba(225, 29, 72, 0.06) 2px, transparent 2px, transparent 18px);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+  }
+  header {
+    background: rgba(10, 10, 14, 0.95);
+    border-bottom: 2px solid var(--red);
+    padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 8px;
+  }
+  .logo { font-size: 19px; font-weight: 900; letter-spacing: 1px; }
+  .logo span { color: var(--red); text-shadow: 0 0 12px var(--red-glow); }
+  .bal-box { display: flex; align-items: center; gap: 6px; background: #1a1a22; padding: 6px 10px; border-radius: 8px; border: 1px solid #333; flex-wrap: wrap; }
+  .bal-val { color: var(--gold); font-weight: 800; font-size: 14px; }
+  .btn-hdr { background: var(--red); color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    nav { display: flex; justify-content: center; gap: 6px; padding: 12px; flex-wrap: wrap; }
+  .nav-btn { background: var(--card); color: #aaa; border: 1px solid var(--border); padding: 9px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .nav-btn.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 0 15px var(--red-glow); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 12px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+  .card { background: linear-gradient(160deg, #17171f, #0e0e13); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+  .card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 6px 20px var(--red-glow); }
+  .art-box { width: 100%; height: 86px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; border-radius: 8px; overflow: hidden; background: #0c0c10; }
+  .art-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .art-box svg { width: 100%; height: 100%; max-width: 130px; }
+  .price-tag { display: inline-block; margin-top: 8px; background: rgba(225,29,72,0.15); color: var(--red); border: 1px solid var(--red); padding: 4px 12px; border-radius: 6px; font-weight: 800; font-size: 13px; }
+  .roulette-box { background: var(--card); border: 1px solid var(--red); border-radius: 14px; padding: 16px; margin-bottom: 20px; display: none; }
+  .r-window { position: relative; width: 100%; height: 150px; background: #08080b; border: 2px solid #2b2b36; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+  .r-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--red); z-index: 10; box-shadow: 0 0 15px var(--red); }
+  .r-track { display: flex; align-items: center; height: 100%; will-change: transform; }
+  .r-item { min-width: 144px; height: 132px; margin: 0 4px; background: #14141c; border-radius: 10px; border-bottom: 4px solid #555; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; text-align: center; }
+  .r-common { border-bottom-color: #3b82f6; }
+  .r-rare { border-bottom-color: #a855f7; }
+  .r-epic { border-bottom-color: #e11d48; }
+  .r-legendary { border-bottom-color: #eab308; background: linear-gradient(180deg, #16161e, #2e2408); }
+    .mult-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+  .mult-btn { background: #1c1c24; color: #ccc; border: 1px solid #333; padding: 7px 11px; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 13px; }
+  .mult-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .btn-red { background: var(--red); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .btn-red:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-green { background: #16a34a; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; width: 100%; margin-top: 6px; }
+  .btn-blue { background: #2563eb; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; width: 100%; margin-top: 5px; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 100; padding: 15px; }
+  .modal-card { background: #14141b; border: 2px solid var(--red); border-radius: 16px; padding: 20px; max-width: 450px; width: 100%; text-align: center; max-height: 90vh; overflow-y: auto; }
+  .win-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 14px 0; }
+  .win-mini { background: #1b1b24; border: 1px solid #333; border-radius: 8px; padding: 8px; text-align: center; }
+  .upg-row { display: flex; justify-content: space-around; align-items: center; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+  .slot { width: 165px; min-height: 145px; background: #0c0c10; border: 2px dashed #3a3a48; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; }
+  .wheel-wrap { position: relative; width: 165px; height: 165px; display: flex; align-items: center; justify-content: center; }
+  .wheel { width: 150px; height: 150px; border-radius: 50%; border: 6px solid #2b2b36; display: flex; align-items: center; justify-content: center; background: #1a1a22; }
+  .wheel-inner { width: 96px; height: 96px; border-radius: 50%; background: #121217; border: 2px solid #333; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+  .arrow-orbit { position: absolute; inset: 0; will-change: transform; z-index: 5; pointer-events: none; }
+  .arrow-head { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #ffffff; filter: drop-shadow(0 0 6px #fff); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+  .stat-box { background: #0d0d12; border: 1px solid #282834; border-radius: 12px; padding: 14px; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 6px; }
+  input, select { width: 100%; padding: 9px; margin-bottom: 8px; background: #0b0b0f; border: 1px solid #333; color: #fff; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">BLACK RUSSIA <span>CASES</span></div>
+  <div class="bal-box">
+    <button class="btn-hdr" id="sound-btn" onclick="toggleSound()" style="background:#272730;">🔊</button>
+    <span class="bal-val" id="balance">5000 BC</span>
+    <button class="btn-hdr" style="background:#16a34a;" onclick="openDepositModal()">+ Пополнить</button>
+    <button class="btn-hdr" style="background:#2563eb;" onclick="openWithdrawBCModal()">Вывести</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="tab('cases', this)">🎁 Кейсы</button>
+  <button class="nav-btn" onclick="tab('upgrade', this)">⚡ Апгрейд</button>
+  <button class="nav-btn" onclick="tab('contracts', this)">📜 Контракты</button>
+  <button class="nav-btn" onclick="tab('inv', this)">🎒 Инвентарь (<span id="inv-cnt">0</span>)</button>
+  <button class="nav-btn" onclick="tab('profile', this)">👤 Профиль</button>
+</nav>
+
+<div class="container">
+  <div id="sec-cases" class="section active">
+    <div id="r-box" class="roulette-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="c-title">Кейс</h3>
+        <button onclick="closeBox()" style="background:#272730; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">✕ Закрыть</button>
+      </div>
+      <div id="roulettes-container"></div>
+      <div id="mult-box" class="mult-row"></div>
+      <div style="text-align:center;">
+        <button class="btn-red" id="spin-btn" onclick="spin()">Открыть</button>
+        <p id="daily-timer" style="color:var(--gold); font-size:13px; margin-top:8px; font-weight:bold;"></p>
+      </div>
+      <p style="margin-top:16px; font-size:13px; color:#aaa;">Содержимое кейса:</p>
+      <div class="grid" id="c-contents"></div>
+    </div>
+    <div class="grid" id="cases-list"></div>
+  </div>
+
+  <div id="sec-upgrade" class="section">
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;">
+      <h3>Апгрейдер на BC (Макс. шанс 75%)</h3>
+      <p style="color:#aaa; font-size:13px; margin-top:4px;">Впиши ставку и желаемый выигрыш в BC — стрелка должна попасть на красную полоску!</p>
+      <div class="upg-row">
+        <div class="slot" id="u-src">
+          <small style="color:#888; margin-bottom:4px;">Твоя ставка (BC):</small>
+          <input type="number" id="u-bet-input" value="100" min="1" oninput="updUpgUI()" style="text-align:center; font-weight:bold; font-size:15px; margin-bottom:4px;">
+          <div id="u-item-badge" style="font-size:11px; color:var(--gold);">С баланса BC</div>
+          <button id="u-clear-item" onclick="clearUpgItem()" style="display:none; background:#333; color:#fff; border:none; padding:3px 8px; border-radius:4px; font-size:10px; margin-top:4px; cursor:pointer;">✕ Убрать предмет</button>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel" id="u-wheel">
+            <div class="wheel-inner">
+              <span id="u-chance" style="font-size:22px; font-weight:900;">0%</span>
+              <small style="color:#888; font-size:10px;">ШАНС</small>
+            </div>
+          </div>
+          <div class="arrow-orbit" id="u-arrow"><div class="arrow-head"></div></div>
+        </div>
+        <div class="slot">
+          <small style="color:#888; margin-bottom:4px;">Хочу выиграть (BC):</small>
+          <input type="number" id="u-win-input" value="200" min="2" oninput="updUpgUI()" style="text-align:center; font-weight:bold; font-size:15px; color:var(--gold); margin-bottom:6px;">
+          <div style="display:flex; gap:4px; width:100%;">
+            <button type="button" onclick="setMultWin(1.5)" style="flex:1; background:#272730; color:#fff; border:none; padding:4px; border-radius:4px; font-size:11px; cursor:pointer;">x1.5</button>
+            <button type="button" onclick="setMultWin(2)" style="flex:1; background:#272730; color:#fff; border:none; padding:4px; border-radius:4px; font-size:11px; cursor:pointer;">x2</button>
+            <button type="button" onclick="setMultWin(5)" style="flex:1; background:#272730; color:#fff; border:none; padding:4px; border-radius:4px; font-size:11px; cursor:pointer;">x5</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-red" id="u-btn" onclick="doUpgrade()">Крутить апгрейд</button>
+    </div>
+    <h4 style="margin-top:15px;">Или выбери предмет из инвентаря для ставки:</h4>
+    <div class="grid" id="u-inv"></div>
+  </div>
+    <div id="sec-contracts" class="section">
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;">
+      <h3>Контракты (обмен 3 на 1)</h3>
+      <p style="margin:8px 0; color:#aaa;">Выбрано: <b id="k-cnt">0</b> / 3 (Сумма: <b id="k-sum">0</b> BC)</p>
+      <button class="btn-red" id="k-btn" onclick="doContract()" disabled>Подписать контракт</button>
+    </div>
+    <div class="grid" id="k-inv"></div>
+  </div>
+
+  <div id="sec-inv" class="section">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Твой инвентарь</h3>
+      <button class="btn-red" style="padding:8px 14px; font-size:13px;" onclick="sellAll()">Обменять всё на BC</button>
+    </div>
+    <div class="grid" id="inv-list"></div>
+  </div>
+
+  <div id="sec-profile" class="section">
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #282834; padding-bottom:14px;">
+        <div>
+          <h2>Профиль игрока</h2>
+          <p style="color:#888; font-size:13px;">Статистика аккаунта Black Russia Cases</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-green" style="margin:0; padding:10px 16px;" onclick="openDepositModal()">+ Пополнить</button>
+          <button class="btn-blue" style="margin:0; padding:10px 16px;" onclick="openWithdrawBCModal()">Вывести BC</button>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><small style="color:#aaa;">Баланс сейчас</small><div class="stat-num" id="st-bal">0 BC</div></div>
+        <div class="stat-box"><small style="color:#aaa;">Самый большой баланс</small><div class="stat-num" id="st-max-bal" style="color:#22c55e;">0 BC</div></div>
+        <div class="stat-box"><small style="color:#aaa;">Всего потрачено</small><div class="stat-num" id="st-spent" style="color:var(--red);">0 BC</div></div>
+        <div class="stat-box"><small style="color:#aaa;">Открыто кейсов</small><div class="stat-num" id="st-cases" style="color:#fff;">0</div></div>
+        <div class="stat-box"><small style="color:#aaa;">Сделано апгрейдов</small><div class="stat-num" id="st-upg" style="color:#fff;">0</div></div>
+        <div class="stat-box"><small style="color:#aaa;">Сделано контрактов</small><div class="stat-num" id="st-cont" style="color:#fff;">0</div></div>
+      </div>
+      <div style="margin-top:18px; background:#0d0d12; border:1px solid var(--gold); border-radius:12px; padding:14px; text-align:center;">
+        <h4 style="color:var(--gold); margin-bottom:8px;">🏆 ЛУЧШИЙ ДРОП ЗА ВСЁ ВРЕМЯ</h4>
+        <div id="st-best-drop"><p style="color:#666; font-size:13px;">Пока нет выпадений. Открой любой кейс!</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="win-modal">
+  <div class="modal-card">
+    <h3 style="color:var(--red);">ВЫПАВШИЙ ДРОП!</h3>
+    <div id="w-list" class="win-grid"></div>
+    <button class="btn-green" id="w-sell-btn" onclick="sellAllWins()">Обменять всё на BC</button>
+    <button class="btn-blue" style="background:#272730;" onclick="keepAllWins()">Забрать всё в инвентарь</button>
+  </div>
+</div>
+
+<div class="modal" id="dep-modal">
+  <div class="modal-card">
+    <h3 style="color:#22c55e; margin-bottom:10px;">Пополнение баланса BC</h3>
+    <input type="number" id="dep-amount" value="5000" min="1" placeholder="Введи сумму BC">
+    <div style="display:flex; gap:6px; margin-bottom:10px;">
+      <button type="button" onclick="document.getElementById('dep-amount').value=500" style="flex:1; background:#272730; color:#fff; border:none; padding:6px; border-radius:6px; cursor:pointer;">+500</button>
+      <button type="button" onclick="document.getElementById('dep-amount').value=2500" style="flex:1; background:#272730; color:#fff; border:none; padding:6px; border-radius:6px; cursor:pointer;">+2500</button>
+      <button type="button" onclick="document.getElementById('dep-amount').value=10000" style="flex:1; background:#272730; color:#fff; border:none; padding:6px; border-radius:6px; cursor:pointer;">+10000</button>
+      <button type="button" onclick="document.getElementById('dep-amount').value=50000" style="flex:1; background:#272730; color:#fff; border:none; padding:6px; border-radius:6px; cursor:pointer;">+50000</button>
+    </div>
+    <select><option>Банковская карта / СБП</option><option>Telegram Stars</option><option>Промокод BR</option></select>
+    <button class="btn-green" onclick="confirmDeposit()">Пополнить баланс</button>
+    <button class="btn-blue" style="background:#333;" onclick="document.getElementById('dep-modal').style.display='none'">Отмена</button>
+  </div>
+</div>
+
+<div class="modal" id="out-modal">
+  <div class="modal-card">
+    <h3>Вывод в Black Russia</h3>
+    <p id="out-name" style="color:var(--gold); margin:8px 0 12px; font-weight:bold;"></p>
+    <input type="number" id="out-bc-input" placeholder="Сколько BC вывести?" style="display:none;">
+    <input type="text" id="br-nick" placeholder="Ваш Nick_Name (Ivan_Ivanov)">
+    <select id="br-srv">
+      <option>RED</option><option>GREEN</option><option>BLUE</option><option>YELLOW</option>
+      <option>ORANGE</option><option>PURPLE</option><option>BLACK</option><option>MOSCOW</option>
+    </select>
+    <button class="btn-green" onclick="confirmOut()">Вывести на аккаунт</button>
+    <button class="btn-blue" style="background:#333;" onclick="document.getElementById('out-modal').style.display='none'">Отмена</button>
+  </div>
+</div>
+<script>
+let soundOn = true, audioCtx = null;
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('sound-btn').innerText = soundOn ? '🔊' : '🔇';
+}
+function playTick() {
+  if (!soundOn) return;
+  initAudio();
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.045);
+  gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+}
+function playWinSound() {
+  if (!soundOn) return;
+  initAudio();
+  [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.09);
+    gain.gain.setValueAtTime(0.2, audioCtx.currentTime + idx * 0.09);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.09 + 0.35);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + idx * 0.09);
+    osc.stop(audioCtx.currentTime + idx * 0.09 + 0.36);
+  });
+}
+
+function getCaseArt(c1, c2, badge) {
+  return `<svg viewBox="0 0 150 95">
+    <polygon points="22,30 75,12 128,30 75,48" fill="${c1}" stroke="#fff" stroke-width="1.2" stroke-opacity="0.35"/>
+    <polygon points="22,30 75,48 75,86 22,68" fill="${c2}"/>
+    <polygon points="128,30 75,48 75,86 128,68" fill="${c1}"/>
+    <rect x="56" y="41" width="38" height="15" rx="3" fill="#09090b" stroke="#eab308" stroke-width="1.5"/>
+    <text x="75" y="52" font-family="sans-serif" font-weight="900" font-size="9" fill="#eab308" text-anchor="middle">${badge}</text>
+  </svg>`;
+}
+
+const WIKI = "https://wikimedia.org";
+function carImg(subPath, fileName, label, bgHex) {
+  const fullUrl = WIKI + subPath + "/" + fileName + "/320px-" + fileName;
+  return `<img src="${fullUrl}" alt="${label}" onerror="this.outerHTML='<div style=\\'width:100%;height:100%;background:${bgHex};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;padding:4px;color:#fff;\\'>${label}</div>'">`;
+}
+
+function badgeArt(title, sub, c1, c2) {
+  return `<svg viewBox="0 0 140 85">
+    <rect x="10" y="10" width="120" height="65" rx="10" fill="${c1}" stroke="${c2}" stroke-width="3"/>
+    <text x="70" y="44" font-family="sans-serif" font-weight="900" font-size="18" fill="#fff" text-anchor="middle">${title}</text>
+    <text x="70" y="63" font-family="sans-serif" font-weight="bold" font-size="11" fill="${c2}" text-anchor="middle">${sub}</text>
+  </svg>`;
+}
+const P = {
+  med: { name: "Аптечка", price: 1, r: "common", art: badgeArt("АПТЕЧКА", "+HP", "#991b1b", "#fca5a5") },
+  rem: { name: "Рем.комплект", price: 2, r: "common", art: badgeArt("РЕМКА", "ПОЧИНКА", "#9a3412", "#fdba74") },
+  bc3: { name: "3 BC", price: 3, r: "rare", art: badgeArt("3 BC", "ДОНАТ", "#854d0e", "#fde047") },
+  bc10: { name: "10 BC", price: 10, r: "common", art: badgeArt("10 BC", "ВАЛЮТА", "#713f12", "#fde047") },
+  bc18: { name: "18 BC", price: 18, r: "common", art: badgeArt("18 BC", "ВАЛЮТА", "#713f12", "#fde047") },
+  bc36: { name: "36 BC", price: 36, r: "rare", art: badgeArt("36 BC", "ВАЛЮТА", "#854d0e", "#fde047") },
+  bc60: { name: "60 BC", price: 60, r: "rare", art: badgeArt("60 BC", "ВАЛЮТА", "#a16207", "#fef08a") },
+  bc100: { name: "100 BC", price: 100, r: "epic", art: badgeArt("100 BC", "БОНУС", "#be123c", "#fda4af") },
+  bc300: { name: "300 BC", price: 300, r: "legendary", art: badgeArt("300 BC", "ДЖЕКПОТ", "#ca8a04", "#fef08a") },
+  vipS: { name: "VIP Silver (1д)", price: 1, r: "common", art: badgeArt("VIP SILVER", "1 ДЕНЬ", "#334155", "#cbd5e1") },
+  vipG: { name: "VIP Gold", price: 122, r: "common", art: badgeArt("VIP GOLD", "СТАТУС", "#854d0e", "#facc15") },
+  vipP: { name: "VIP Platinum", price: 400, r: "epic", art: badgeArt("PLATINUM", "VIP", "#312e81", "#a5b4fc") },
+  scoot: { name: "Скутер", price: 8, r: "epic", art: carImg("3/3a", "Vespa_Primavera_50.jpg", "СКУТЕР", "#0369a1") },
+  zaz: { name: "ЗАЗ 968М", price: 35, r: "rare", art: carImg("3/36", "ZAZ-968M_in_Moscow.jpg", "ЗАЗ 968М", "#475569") },
+  vaz: { name: "ВАЗ 2107", price: 65, r: "epic", art: carImg("a/a3", "VAZ-2107_in_Moscow.jpg", "ВАЗ 2107", "#991b1b") },
+  priora: { name: "Lada Priora", price: 140, r: "rare", art: carImg("8/8e", "Lada_Priora_Sedan_front_20100725.jpg", "PRIORA", "#334155") },
+  m3: { name: "BMW M3 E46", price: 100, r: "common", art: carImg("4/4e", "BMW_M3_%28E46%29_front_20100718.jpg", "BMW M3 E46", "#1e3a8a") },
+  e60: { name: "BMW M5 E60", price: 200, r: "rare", art: carImg("3/3c", "BMW_M5_%28E60%29_%E2%80%93_Frontansicht%2C_10._April_2011%2C_D%C3%BCsseldorf.jpg", "BMW M5 E60", "#18181b") },
+  k5: { name: "Kia K5", price: 250, r: "rare", art: carImg("6/6b", "2021_Kia_K5_GT-Line_AWD_in_Glacial_White_Pearl%2C_Front_Right%2C_09-25-2021.jpg", "KIA K5", "#334155") },
+  supra: { name: "Toyota Supra A80", price: 200, r: "common", art: carImg("8/87", "1994_Toyota_Supra_Turbo_in_Renaissance_Red%2C_Front_Left%2C_07-16-2022.jpg", "SUPRA A80", "#9a3412") },
+  g20: { name: "BMW 3-series G20", price: 234, r: "rare", art: carImg("9/91", "BMW_G20_IMG_0167.jpg", "BMW 3 G20", "#1d4ed8") },
+  gt63: { name: "Mercedes-Benz GT63s", price: 751, r: "epic", art: carImg("e/e6", "Mercedes-AMG_GT_63_S_4MATIC%2B_Genf_2018.jpg", "MB GT63s", "#881337") },
+  touareg: { name: "VW Touareg 2022", price: 751, r: "epic", art: carImg("c/c8", "VW_Touareg_III_2018_IMG_0460.jpg", "VW TOUAREG", "#1e293b") },
+  tesla: { name: "Tesla Model X", price: 900, r: "legendary", art: carImg("9/92", "2017_Tesla_Model_X_100D_Front.jpg", "TESLA MODEL X", "#0f172a") },
+  aurus: { name: "Aurus Senat", price: 1000, r: "legendary", art: carImg("5/59", "Aurus_Senat_S600_%28Moscow_2018%29.jpg", "AURUS SENAT", "#18181b") },
+  m6: { name: "BMW M6 F12", price: 500, r: "rare", art: carImg("2/26", "BMW_M6_Cabriolet_%28F12%29_%E2%80%93_Frontansicht%2C_12._August_2012%2C_D%C3%BCsseldorf.jpg", "BMW M6 F12", "#7f1d1d") },
+  x7: { name: "BMW X7 M50i", price: 800, r: "epic", art: carImg("4/45", "BMW_G07_IMG_0218.jpg", "BMW X7 M50i", "#1e293b") },
+  f90: { name: "BMW M5 F90", price: 1450, r: "epic", art: carImg("7/77", "BMW_M5_%28F90%29_IMG_0037.jpg", "BMW M5 F90", "#be123c") },
+  g63: { name: "Mercedes G63 AMG", price: 2200, r: "legendary", art: carImg("0/07", "Mercedes-AMG_G_63_Genf_2018.jpg", "G63 AMG", "#18181b") },
+  huracan: { name: "Lamborghini Huracan", price: 1800, r: "epic", art: carImg("e/e5", "2015-03-03_Geneva_Motor_Show_3529.JPG", "HURACAN", "#15803d") },
+  quad: { name: "Gibbs Quadski", price: 2500, r: "legendary", art: carImg("9/9e", "Gibbs_Quadski_at_the_2013_Detroit_Auto_Show.jpg", "QUADSKI", "#a16207") },
+  urus: { name: "Lamborghini Urus", price: 3400, r: "legendary", art: carImg("b/b3", "Lamborghini_Urus_20180306_Genf_2018.jpg", "LAMBO URUS", "#ca8a04") },
+  divo: { name: "Bugatti Divo", price: 5000, r: "legendary", art: carImg("1/16", "Bugatti_Divo%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0029%29.jpg", "BUGATTI DIVO", "#1e3a8a") },
+  chiron: { name: "Bugatti Chiron", price: 7500, r: "legendary", art: carImg("6/62", "Bugatti_Chiron_%2836559710091%29.jpg", "CHIRON", "#991b1b") },
+  jesko: { name: "Koenigsegg Jesko", price: 18000, r: "legendary", art: carImg("0/0e", "Koenigsegg_Jesko_Genf_2019.jpg", "JESKO", "#eab308") },
+  pack: { name: "Золотой Автопарк BR", price: 35000, r: "legendary", art: badgeArt("35 000 BC", "АВТОПАРК BR", "#854d0e", "#fef08a") }
+};
+function d(item, price, chance) { return { ...item, price, chance }; }
+
+const casesDB = [
+  { name: "Ежедневный кейс", price: 0, maxOpen: 1, daily24h: true, art: getCaseArt('#2563eb', '#1e3a8a', '24 ЧАСА'), drops: [d(P.med,1,50), d(P.rem,2,26), d(P.bc3,3,23), d(P.scoot,8,1)] },
+  { name: "Кейс Новичка", price: 20, maxOpen: 10, art: getCaseArt('#16a34a', '#14532d', '20 BC'), drops: [d(P.med,1,35), d(P.rem,3,25), d(P.bc10,10,20), d(P.zaz,35,12), d(P.vaz,65,6), d(P.m3,100,2)] },
+  { name: "Кейс Бомжа", price: 50, maxOpen: 10, art: getCaseArt('#a16207', '#451a03', '50 BC'), drops: [d(P.vipS,1,2), d(P.bc18,18,10), d(P.bc36,36,40), d(P.bc60,60,23), d(P.bc100,100,3), d(P.bc300,300,0.1)] },
+  { name: "Кейс Таксиста", price: 80, maxOpen: 10, art: getCaseArt('#eab308', '#713f12', '80 BC'), drops: [d(P.bc18,18,40), d(P.zaz,35,30), d(P.vaz,65,18), d(P.priora,140,9), d(P.k5,250,3)] },
+  { name: "Опер-Кейс", price: 130, maxOpen: 10, art: getCaseArt('#334155', '#0f172a', '130 BC'), drops: [d(P.vaz,65,45), d(P.priora,140,30), d(P.e60,200,18), d(P.k5,250,5), d(P.f90,1450,2)] },
+  { name: "Стандартный кейс", price: 200, maxOpen: 10, art: getCaseArt('#e11d48', '#881337', '200 BC'), drops: [d(P.vipG,122,22), d(P.m3,100,18), d(P.e60,200,20), d(P.k5,250,10), d(P.gt63,451,3), d(P.tesla,800,0.1)] },
+  { name: "Кейс Дрифтера", price: 300, maxOpen: 10, art: getCaseArt('#f97316', '#7c2d12', '300 BC'), drops: [d(P.m3,100,40), d(P.supra,200,30), d(P.g20,234,20), d(P.m6,500,8), d(P.huracan,1800,2)] },
+  { name: "Кейс ОПГ", price: 420, maxOpen: 10, art: getCaseArt('#18181b', '#e11d48', '420 BC'), drops: [d(P.e60,200,45), d(P.vipP,400,28), d(P.x7,800,18), d(P.f90,1450,7), d(P.g63,2200,2)] },
+  { name: "Донат-кейс", price: 550, maxOpen: 10, art: getCaseArt('#9333ea', '#581c87', '550 BC'), drops: [d(P.bc100,100,35), d(P.bc300,300,35), d(P.vipP,400,20), d(P.tesla,900,8), d(P.g63,2200,2)] },
+  { name: "Авто-кейс 2.0", price: 700, maxOpen: 10, art: getCaseArt('#7e22ce', '#3b0764', '700 BC'), drops: [d(P.supra,200,10), d(P.g20,234,9.99), d(P.touareg,751,28), d(P.gt63,751,28), d(P.tesla,900,7), d(P.aurus,1000,3)] },
+  { name: "Кейс Баварца (BMW)", price: 850, maxOpen: 10, art: getCaseArt('#1d4ed8', '#172554', 'BMW'), drops: [d(P.e60,200,35), d(P.g20,234,25), d(P.m6,500,20), d(P.x7,800,14), d(P.f90,1450,6)] },
+  { name: "Кейс Мерседес", price: 1000, maxOpen: 10, art: getCaseArt('#475569', '#09090b', 'AMG'), drops: [d(P.bc300,300,45), d(P.gt63,751,38), d(P.g63,2200,17)] },
+  { name: "Блат-кейс", price: 1250, maxOpen: 10, art: getCaseArt('#ca8a04', '#422006', 'БЛАТ'), drops: [d(P.vipP,400,35), d(P.x7,800,30), d(P.aurus,1000,20), d(P.g63,2200,12), d(P.urus,3400,3)] },
+  { name: "Кейс Black Pass", price: 1500, maxOpen: 10, art: getCaseArt('#dc2626', '#450a0a', 'PASS'), drops: [d(P.m6,500,40), d(P.tesla,900,30), d(P.f90,1450,20), d(P.quad,2500,10)] },
+  { name: "ОСОБЫЙ КЕЙС", price: 2000, maxOpen: 10, art: getCaseArt('#18181b', '#eab308', 'ОСОБЫЙ'), drops: [d(P.m6,500,30), d(P.x7,800,20), d(P.huracan,1800,15), d(P.quad,2500,10), d(P.divo,5000,0.5)] },
+  { name: "Кейс Мажора", price: 2600, maxOpen: 10, art: getCaseArt('#0891b2', '#164e63', 'МАЖОР'), drops: [d(P.x7,800,40), d(P.f90,1450,30), d(P.g63,2200,20), d(P.urus,3400,10)] },
+  { name: "Кейс Олигарха", price: 3500, maxOpen: 10, art: getCaseArt('#059669', '#064e3b', '3500 BC'), drops: [d(P.aurus,1000,42), d(P.huracan,1800,30), d(P.urus,3400,20), d(P.divo,5000,8)] },
+  { name: "Гиперкар Кейс", price: 5000, maxOpen: 10, art: getCaseArt('#be123c', '#eab308', 'HYPER'), drops: [d(P.huracan,1800,45), d(P.quad,2500,25), d(P.urus,3400,20), d(P.divo,5000,7), d(P.chiron,7500,3)] },
+  { name: "Кейс Миллиардера", price: 7500, maxOpen: 10, art: getCaseArt('#eab308', '#713f12', '7500 BC'), drops: [d(P.g63,2200,38), d(P.urus,3400,32), d(P.divo,6500,17), d(P.chiron,11000,10), d(P.jesko,18000,3)] },
+  { name: "КОРОЛЕВСКИЙ BR", price: 10000, maxOpen: 10, art: getCaseArt('#18181b', '#e11d48', 'KING BR'), drops: [d(P.urus,3400,35), d(P.divo,6500,30), d(P.chiron,12500,22), d(P.jesko,20000,10), d(P.pack,35000,3)] }
+];
+let bal = parseInt(localStorage.getItem('br_bal'));
+if (isNaN(bal)) bal = 5000;
+let inv = JSON.parse(localStorage.getItem('br_inv')) || [];
+let lastDaily = parseInt(localStorage.getItem('br_daily_ts')) || 0;
+
+let stats = JSON.parse(localStorage.getItem('br_stats')) || {
+  maxBal: bal,
+  spent: 0,
+  casesOpened: 0,
+  upgradesDone: 0,
+  contractsDone: 0,
+  bestDrop: null
+};
+
+let curCase = null, openCount = 1, wonItems = [], spinning = false;
+let uSrc = null, uSpinning = false, arrowDeg = 0;
+let kSel = [], outIdx = null, outMode = 'item';
+
+function save() {
+  if (bal > stats.maxBal) stats.maxBal = bal;
+  localStorage.setItem('br_bal', bal);
+  localStorage.setItem('br_inv', JSON.stringify(inv));
+  localStorage.setItem('br_stats', JSON.stringify(stats));
+  document.getElementById('balance').innerText = bal + ' BC';
+  document.getElementById('inv-cnt').innerText = inv.length;
+  updUpgUI();
+}
+
+function checkBestDrop(item) {
+  if (!item) return;
+  if (!stats.bestDrop || item.price > stats.bestDrop.price) {
+    stats.bestDrop = { name: item.name, price: item.price, art: item.art };
+  }
+}
+
+function renderProfile() {
+  document.getElementById('st-bal').innerText = bal + ' BC';
+  document.getElementById('st-max-bal').innerText = stats.maxBal + ' BC';
+  document.getElementById('st-spent').innerText = stats.spent + ' BC';
+  document.getElementById('st-cases').innerText = stats.casesOpened;
+  document.getElementById('st-upg').innerText = stats.upgradesDone;
+  document.getElementById('st-cont').innerText = stats.contractsDone;
+
+  const bestEl = document.getElementById('st-best-drop');
+  if (stats.bestDrop) {
+    bestEl.innerHTML = `<div style="max-width:170px; margin:0 auto;">
+      <div class="art-box" style="height:85px;">${stats.bestDrop.art}</div>
+      <div style="font-weight:800; font-size:14px;">${stats.bestDrop.name}</div>
+      <div style="color:var(--gold); font-weight:800; font-size:14px;">${stats.bestDrop.price} BC</div>
+    </div>`;
+  }
+}
+
+function openDepositModal() { document.getElementById('dep-modal').style.display = 'flex'; }
+function confirmDeposit() {
+  const add = parseInt(document.getElementById('dep-amount').value) || 0;
+  if (add <= 0) return alert('Введи сумму больше 0!');
+  bal += add; save(); renderProfile();
+  document.getElementById('dep-modal').style.display = 'none';
+  alert(`Баланс успешно пополнен на +${add} BC!`);
+}
+
+function openWithdrawBCModal() {
+  outMode = 'bc';
+  document.getElementById('out-name').innerText = `Вывод BC на аккаунт (Доступно: ${bal} BC)`;
+  const inp = document.getElementById('out-bc-input');
+  inp.style.display = 'block'; inp.value = bal;
+  document.getElementById('out-modal').style.display = 'flex';
+}
+function rollByChance(drops) {
+  const total = drops.reduce((s, d) => s + d.chance, 0);
+  let rnd = Math.random() * total;
+  for (let d of drops) {
+    if (rnd < d.chance) return d;
+    rnd -= d.chance;
+  }
+  return drops[0];
+}
+
+function renderCases() {
+  const el = document.getElementById('cases-list');
+  el.innerHTML = '';
+  casesDB.forEach((c, idx) => {
+    el.innerHTML += `<div class="card" onclick="openCase(${idx})">
+      <div class="art-box" style="background:transparent;">${c.art}</div>
+      <div style="font-weight:800; font-size:14px;">${c.name}</div>
+      <div class="price-tag">${c.price === 0 ? 'РАЗ В 24 ЧАСА' : c.price + ' BC'}</div>
+    </div>`;
+  });
+}
+
+function openCase(idx) {
+  if (spinning) return;
+  curCase = casesDB[idx];
+  openCount = 1;
+  document.getElementById('r-box').style.display = 'block';
+  document.getElementById('c-title').innerText = curCase.name;
+
+  const multBox = document.getElementById('mult-box');
+  multBox.innerHTML = '';
+  if (curCase.maxOpen > 1) {
+    for (let i = 1; i <= curCase.maxOpen; i++) {
+      multBox.innerHTML += `<button class="mult-btn ${i === 1 ? 'active' : ''}" onclick="setMult(${i}, this)">x${i}</button>`;
+    }
+  }
+
+  const cont = document.getElementById('c-contents');
+  cont.innerHTML = '';
+  curCase.drops.forEach(it => {
+    cont.innerHTML += `<div class="r-item r-${it.r}" style="min-width:auto; height:138px;">
+      <div class="art-box" style="height:68px; margin:0 0 4px 0;">${it.art}</div>
+      <div style="font-size:11px; font-weight:bold; line-height:1.1;">${it.name}</div>
+      <div style="font-size:11px; color:var(--gold); font-weight:bold;">${it.price} BC</div>
+      <div style="font-size:10px; color:#888;">Шанс: ${it.chance}%</div>
+    </div>`;
+  });
+
+  buildRoulettes([]);
+  updateSpinBtn();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMult(n, btn) {
+  if (spinning) return;
+  openCount = n;
+  document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildRoulettes([]);
+  updateSpinBtn();
+}
+
+function updateSpinBtn() {
+  const btn = document.getElementById('spin-btn');
+  const timerEl = document.getElementById('daily-timer');
+  timerEl.innerText = '';
+  if (curCase.daily24h) {
+    const diff = Date.now() - lastDaily;
+    const dayMs = 24 * 60 * 60 * 1000;
+    if (diff < dayMs) {
+      const left = dayMs - diff;
+      btn.disabled = true;
+      btn.innerText = 'Кейс на перезарядке';
+      timerEl.innerText = `До следующего открытия: ${Math.floor(left / 3600000)} ч. ${Math.floor((left % 3600000) / 60000)} мин.`;
+      return;
+    }
+    btn.disabled = false;
+    btn.innerText = 'Открыть бесплатно (1 раз в 24ч)';
+    return;
+  }
+  btn.disabled = false;
+  btn.innerText = `Открыть (${openCount} шт.) за ${curCase.price * openCount} BC`;
+}
+function buildRoulettes(prizes) {
+  const box = document.getElementById('roulettes-container');
+  box.innerHTML = '';
+  for (let r = 0; r < openCount; r++) {
+    let cardsHtml = '';
+    for (let i = 0; i < 42; i++) {
+      const it = (i === 34 && prizes[r]) ? prizes[r] : curCase.drops[Math.floor(Math.random() * curCase.drops.length)];
+      cardsHtml += `<div class="r-item r-${it.r}">
+        <div class="art-box" style="height:68px; margin:0 0 4px 0;">${it.art}</div>
+        <div style="font-size:11px; font-weight:bold; line-height:1.1;">${it.name}</div>
+        <div style="font-size:11px; color:var(--gold); font-weight:bold;">${it.price} BC</div>
+      </div>`;
+    }
+    box.innerHTML += `<div class="r-window"><div class="r-line"></div><div class="r-track" id="track-${r}">${cardsHtml}</div></div>`;
+  }
+}
+
+function closeBox() {
+  if (!spinning) document.getElementById('r-box').style.display = 'none';
+}
+
+function spin() {
+  if (spinning || !curCase) return;
+  initAudio();
+
+  if (curCase.daily24h) {
+    if (Date.now() - lastDaily < 24 * 60 * 60 * 1000) return updateSpinBtn();
+    lastDaily = Date.now();
+    localStorage.setItem('br_daily_ts', lastDaily);
+  } else {
+    const totalCost = curCase.price * openCount;
+    if (bal < totalCost) return alert('Недостаточно BC! Нажми "+ Пополнить" вверху.');
+    bal -= totalCost;
+    stats.spent += totalCost;
+  }
+
+  stats.casesOpened += openCount;
+  save();
+
+  spinning = true;
+  document.getElementById('spin-btn').disabled = true;
+
+  wonItems = [];
+  for (let r = 0; r < openCount; r++) {
+    const drop = rollByChance(curCase.drops);
+    checkBestDrop(drop);
+    wonItems.push(drop);
+  }
+  save();
+  buildRoulettes(wonItems);
+
+  const winW = document.querySelector('.r-window').offsetWidth;
+  const totalTime = 4200 + openCount * 150;
+
+  setTimeout(() => {
+    for (let r = 0; r < openCount; r++) {
+      const tr = document.getElementById('track-' + r);
+      const shift = (34 * 152) + 76 - (winW / 2) + (Math.floor(Math.random() * 50) - 25);
+      tr.style.transition = `transform ${4 + r * 0.15}s cubic-bezier(0.08, 0.88, 0.14, 1)`;
+      tr.style.transform = `translateX(-${shift}px)`;
+    }
+  }, 50);
+
+  let elapsed = 0, step = 65;
+  function tickLoop() {
+    if (!spinning || elapsed >= totalTime - 250) return;
+    playTick();
+    elapsed += step;
+    step = Math.min(340, step * 1.08);
+    setTimeout(tickLoop, step);
+  }
+  tickLoop();
+
+  setTimeout(() => {
+    spinning = false;
+    updateSpinBtn();
+    playWinSound();
+    showWinModal();
+  }, totalTime + 150);
+}
+function showWinModal() {
+  const list = document.getElementById('w-list');
+  list.innerHTML = '';
+  let sum = 0;
+  wonItems.forEach(it => {
+    sum += it.price;
+    list.innerHTML += `<div class="win-mini">
+      <div class="art-box" style="height:60px; margin:0 0 4px 0;">${it.art}</div>
+      <div style="font-size:11px; font-weight:bold;">${it.name}</div>
+      <div style="color:var(--gold); font-size:11px; font-weight:bold;">${it.price} BC</div>
+    </div>`;
+  });
+  document.getElementById('w-sell-btn').innerText = `Обменять всё на ${sum} BC`;
+  document.getElementById('win-modal').style.display = 'flex';
+}
+
+function sellAllWins() {
+  bal += wonItems.reduce((s, x) => s + x.price, 0);
+  wonItems = new Array();
+  document.getElementById('win-modal').style.display = 'none';
+  save();
+}
+
+function keepAllWins() {
+  wonItems.forEach(it => inv.push({ ...it }));
+  wonItems = new Array();
+  document.getElementById('win-modal').style.display = 'none';
+  save();
+}
+
+function renderInv() {
+  const el = document.getElementById('inv-list');
+  el.innerHTML = inv.length ? '' : '<p style="color:#777;">Пусто. Открой кейс!</p>';
+  inv.forEach((it, i) => {
+    el.innerHTML += `<div class="card" style="cursor:default;">
+      <div class="art-box" style="height:72px;">${it.art}</div>
+      <div style="font-weight:bold; font-size:12px;">${it.name}</div>
+      <div style="color:var(--gold); font-size:12px; font-weight:bold; margin:4px 0;">${it.price} BC</div>
+      <button class="btn-green" onclick="sellOne(${i})">Обменять на ${it.price} BC</button>
+      <button class="btn-blue" onclick="openOut(${i})">Вывести в игру</button>
+    </div>`;
+  });
+}
+
+function sellOne(i) { bal += inv[i].price; inv.splice(i, 1); save(); renderInv(); }
+function sellAll() { bal += inv.reduce((s, x) => s + x.price, 0); inv = new Array(); save(); renderInv(); }
+
+function openOut(i) {
+  outMode = 'item';
+  outIdx = i;
+  document.getElementById('out-name').innerText = `Вывод предмета: ${inv[i].name}`;
+  document.getElementById('out-bc-input').style.display = 'none';
+  document.getElementById('out-modal').style.display = 'flex';
+}
+
+function confirmOut() {
+  const nick = document.getElementById('br-nick').value.trim();
+  const srv = document.getElementById('br-srv').value;
+  if (!nick) return alert('Введи свой Nick_Name!');
+
+  if (outMode === 'bc') {
+    const amount = parseInt(document.getElementById('out-bc-input').value) || 0;
+    if (amount <= 0 || amount > bal) return alert('Некорректная сумма BC для вывода!');
+    bal -= amount;
+    save();
+    renderProfile();
+    alert(`Заявка на вывод ${amount} BC отправлена! Донат поступит на аккаунт ${nick} (сервер ${srv}).`);
+  } else {
+    alert(`Предмет "${inv[outIdx].name}" отправлен игроку ${nick} на сервер ${srv}! Проверьте /car в игре.`);
+    inv.splice(outIdx, 1);
+    save();
+    renderInv();
+  }
+  document.getElementById('out-modal').style.display = 'none';
+}
+function renderUpgrade() {
+  if (uSpinning) return;
+  const uInv = document.getElementById('u-inv');
+  uInv.innerHTML = inv.length ? '' : '<p style="color:#777;">Инвентарь пуст — можно ставить BC прямо с баланса!</p>';
+  inv.forEach((it, i) => {
+    uInv.innerHTML += `<div class="card" onclick="pickUpgItem(${i})"><div class="art-box" style="height:60px">${it.art}</div><b style="font-size:12px">${it.name}</b><br><small style="color:var(--gold)">${it.price} BC</small></div>`;
+  });
+  updUpgUI();
+}
+
+function pickUpgItem(idx) {
+  if (uSpinning) return;
+  uSrc = idx;
+  const betInp = document.getElementById('u-bet-input');
+  betInp.value = inv[idx].price;
+  betInp.disabled = true;
+  document.getElementById('u-item-badge').innerText = inv[idx].name;
+  document.getElementById('u-clear-item').style.display = 'inline-block';
+  document.getElementById('u-win-input').value = inv[idx].price * 2;
+  updUpgUI();
+}
+
+function clearUpgItem() {
+  if (uSpinning) return;
+  uSrc = null;
+  const betInp = document.getElementById('u-bet-input');
+  betInp.disabled = false;
+  document.getElementById('u-item-badge').innerText = 'С баланса BC';
+  document.getElementById('u-clear-item').style.display = 'none';
+  updUpgUI();
+}
+
+function setMultWin(mult) {
+  if (uSpinning) return;
+  const bet = parseFloat(document.getElementById('u-bet-input').value) || 0;
+  if (bet > 0) {
+    document.getElementById('u-win-input').value = Math.floor(bet * mult);
+    updUpgUI();
+  }
+}
+
+function getUpgChance() {
+  const bet = parseFloat(document.getElementById('u-bet-input').value) || 0;
+  const targetWin = parseFloat(document.getElementById('u-win-input').value) || 0;
+  if (bet <= 0 || targetWin <= bet) return 0;
+  if (uSrc === null && bet > bal) return 0;
+  const rawChance = (bet / targetWin) * 90;
+  return Math.max(1, Math.min(75, Math.floor(rawChance)));
+}
+
+function updUpgUI() {
+  if (uSpinning) return;
+  const ch = getUpgChance();
+  const wh = document.getElementById('u-wheel');
+  const btn = document.getElementById('u-btn');
+  if (!wh || !btn) return;
+  document.getElementById('u-chance').innerText = ch + '%';
+  wh.style.background = `conic-gradient(var(--red) 0% ${ch}%, #1c1c24 ${ch}% 100%)`;
+  btn.disabled = (ch === 0);
+}
+
+function doUpgrade() {
+  const ch = getUpgChance();
+  const bet = Math.floor(parseFloat(document.getElementById('u-bet-input').value) || 0);
+  const targetWin = Math.floor(parseFloat(document.getElementById('u-win-input').value) || 0);
+  if (ch === 0 || uSpinning) return;
+
+  initAudio();
+  uSpinning = true;
+  document.getElementById('u-btn').disabled = true;
+
+  if (uSrc !== null && inv[uSrc]) {
+    inv.splice(uSrc, 1);
+    uSrc = null;
+    document.getElementById('u-bet-input').disabled = false;
+    document.getElementById('u-item-badge').innerText = 'С баланса BC';
+    document.getElementById('u-clear-item').style.display = 'none';
+  } else {
+    bal -= bet;
+    stats.spent += bet;
+  }
+  stats.upgradesDone += 1;
+  save();
+
+  const redAngle = ch * 3.6;
+  const isWin = (Math.random() * 100) <= ch;
+
+  let stopAngle;
+  if (isWin) {
+    stopAngle = 3 + Math.random() * Math.max(2, redAngle - 6);
+  } else {
+    stopAngle = redAngle + 5 + Math.random() * Math.max(5, 355 - redAngle - 10);
+  }
+
+  const currentMod = arrowDeg % 360;
+  const delta = (360 * 5) + ((stopAngle - currentMod + 360) % 360);
+  arrowDeg += delta;
+
+  const arrowEl = document.getElementById('u-arrow');
+  arrowEl.style.transition = 'transform 3.8s cubic-bezier(0.1, 0.88, 0.15, 1)';
+  arrowEl.style.transform = `rotate(${arrowDeg}deg)`;
+
+  let elapsed = 0, step = 60;
+  function upgTick() {
+    if (!uSpinning || elapsed >= 3600) return;
+    playTick();
+    elapsed += step;
+    step = Math.min(320, step * 1.09);
+    setTimeout(upgTick, step);
+  }
+  upgTick();
+
+  setTimeout(() => {
+    uSpinning = false;
+    if (isWin) {
+      bal += targetWin;
+      save();
+      playWinSound();
+      alert(`ПОБЕДА! Стрелка остановилась на красной полоске! Начислено +${targetWin} BC`);
+    } else {
+      save();
+      alert('НЕУДАЧА! Стрелка прошла мимо красной полоски.');
+    }
+    renderUpgrade();
+  }, 3950);
+}
+function getAllUniqueItems() {
+  const map = new Map();
+  casesDB.forEach(c => c.drops.forEach(d => { if (d.price >= 35) map.set(d.name, d); }));
+  return Array.from(map.values()).sort((a, b) => a.price - b.price);
+}
+
+function renderContracts() {
+  kSel = new Array();
+  updKUI();
+  const el = document.getElementById('k-inv');
+  el.innerHTML = '';
+  inv.forEach((it, i) => {
+    el.innerHTML += `<div class="card" id="ki-${i}" onclick="togK(${i})"><div class="art-box" style="height:60px">${it.art}</div><b style="font-size:12px">${it.name}</b><br><small style="color:var(--gold)">${it.price} BC</small></div>`;
+  });
+}
+
+function togK(i) {
+  const p = kSel.indexOf(i);
+  const el = document.getElementById('ki-' + i);
+  if (p > -1) { kSel.splice(p, 1); el.style.borderColor = 'var(--border)'; }
+  else if (kSel.length < 3) { kSel.push(i); el.style.borderColor = 'var(--red)'; }
+  updKUI();
+}
+
+function updKUI() {
+  document.getElementById('k-cnt').innerText = kSel.length;
+  document.getElementById('k-sum').innerText = kSel.reduce((s, i) => s + inv[i].price, 0);
+  document.getElementById('k-btn').disabled = kSel.length !== 3;
+}
+
+function doContract() {
+  const sum = kSel.reduce((s, i) => s + inv[i].price, 0);
+  kSel.sort((a, b) => b - a).forEach(i => inv.splice(i, 1));
+  const pool = getAllUniqueItems();
+  const cands = pool.filter(x => x.price >= sum * 0.8 && x.price <= sum * 1.8);
+  const prize = cands.length ? cands[Math.floor(Math.random() * cands.length)] : pool[pool.length - 1];
+  checkBestDrop(prize);
+  stats.contractsDone += 1;
+  wonItems = [prize];
+  save(); playWinSound(); showWinModal(); renderContracts();
+}
+
+function tab(name, btn) {
+  if (spinning || uSpinning) return;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'inv') renderInv();
+  if (name === 'upgrade') renderUpgrade();
+  if (name === 'contracts') renderContracts();
+  if (name === 'profile') renderProfile();
+}
+
+save();
+renderCases();
+</script>
+</body>
+</html>
