@@ -931,17 +931,63 @@ function payWithTon() {
   alert(`Открыт кошелёк на ${amount} TON.\nОплати и нажми «Я оплатил».`);
 }
 
+let checkInterval = null;
+
 function confirmTonPayment() {
   const amount = parseFloat(document.getElementById('ton-amount').value) || 0;
   if (amount <= 0) { alert('Введи сумму больше 0'); return; }
-  const bc = Math.floor(amount * TON_TO_BC);
-  bal += bc;
-  save();
-  renderProfile();
-  document.getElementById('ton-modal').style.display = 'none';
-  alert(`Начислено +${bc} BC за ${amount} TON!`);
-}
-  </script>
   
+  const comment = "BR-" + Date.now().toString(36).toUpperCase();
+  const bc = Math.floor(amount * TON_TO_BC);
+  
+  localStorage.setItem('ton_pending_comment', comment);
+  localStorage.setItem('ton_pending_amount', amount);
+  localStorage.setItem('ton_pending_bc', bc);
+  
+  alert(`Отправь ${amount} TON на кошелёк.\nВ комментарии укажи: ${comment}\n\nПосле оплаты нажми ОК — сайт начнёт проверку.`);
+  
+  let attempts = 0;
+  checkInterval = setInterval(async () => {
+    attempts++;
+    const paid = await checkTonPayment(comment, amount);
+    
+    if (paid) {
+      clearInterval(checkInterval);
+      bal += bc;
+      save();
+      renderProfile();
+      document.getElementById('ton-modal').style.display = 'none';
+      alert(`✅ Оплата найдена! Начислено +${bc} BC`);
+    } else if (attempts >= 30) {
+      clearInterval(checkInterval);
+      alert('⏰ Время ожидания истекло. Если ты оплатил — напиши в поддержку.');
+    }
+  }, 6000);
+}
+  const TON_API = "https://tonapi.io/v2";
+const MY_WALLET_RAW = "0:b57a6417b69bdd4852267998569ffbaa2ac94235a4629f32309b6d9b0856f971";
+
+async function checkTonPayment(comment, expectedAmount) {
+  try {
+    const res = await fetch(`${TON_API}/accounts/${MY_WALLET_RAW}/transactions?limit=20`);
+    const data = await res.json();
+    
+    for (const tx of data.transactions || []) {
+      const inMsg = tx.in_msg;
+      if (!inMsg) continue;
+      
+      const value = inMsg.value / 1e9; // нанотоны → TON
+      const txComment = inMsg.message || inMsg.decoded_body?.text || "";
+      
+      if (txComment.includes(comment) && value >= expectedAmount * 0.95) {
+        return true; // оплата найдена
+      }
+    }
+    return false;
+  } catch(e) {
+    console.error("TON API error:", e);
+    return false;
+  }
+} </script> 
 </body>
 </html>
