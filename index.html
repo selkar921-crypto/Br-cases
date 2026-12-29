@@ -83,7 +83,12 @@
   .stat-box { background: #0d0d12; border: 1px solid #282834; border-radius: 12px; padding: 14px; text-align: center; }
   .stat-num { font-size: 20px; font-weight: 900; color: var(--gold); margin-top: 6px; }
   input, select { width: 100%; padding: 9px; margin-bottom: 8px; background: #0b0b0f; border: 1px solid #333; color: #fff; border-radius: 6px; }
-</style>
+.ton-modal .modal-card { border-color: #0088cc; }
+.ton-address {
+  font-size: 11px; color: #0088cc; word-break: break-all;
+  background: #000; padding: 8px; border-radius: 6px; margin: 8px 0;
+  border: 1px solid #333;
+} </style>
 </head>
 <body>
 <header>
@@ -91,8 +96,8 @@
   <div class="bal-box">
     <button class="btn-hdr" id="sound-btn" onclick="toggleSound()" style="background:#272730;">🔊</button>
     <span class="bal-val" id="balance">5000 BC</span>
-    <button class="btn-hdr" style="background:#16a34a;" onclick="openDepositModal()">+ Пополнить</button>
-    <button class="btn-hdr" style="background:#2563eb;" onclick="openWithdrawBCModal()">Вывести</button>
+     class="btn-hdr" style="background:#16a34a;" onclick="openDepositModal()">+ Пополнить</button>
+    <button class="btn-hdr" style="background:#0088cc;" onclick="openTonModal()">💎 Пополнить TON</button>
   </div>
 </header>
 
@@ -898,7 +903,45 @@ renderCases();
   setTimeout(hook, 500);
 })();
   </script>
+<div class="modal ton-modal" id="ton-modal">
+  <div class="modal-card">
+    <h3 style="color:#0088cc; margin-bottom:8px;">💎 Пополнение через TON</h3>
+    <p style="font-size:12px; color:#aaa; margin-bottom:8px;">Курс: <b>1 TON = 55 BC</b></p>
+    <input type="number" id="ton-amount" placeholder="Сумма в TON (например 1.5)" min="0.1" step="0.1">
+    <div class="ton-address">UQC1emQXtpvdSFImeZhWn_uqKslCNaRinzIwm22bCFb5cQ4z</div>
+    <button class="btn-green" onclick="payWithTon()">Оплатить TON</button>
+    <button class="btn-blue" style="background:#444;" onclick="confirmTonPayment()">✅ Я оплатил</button>
+    <button class="btn-blue" style="background:#333;" onclick="document.getElementById('ton-modal').style.display='none'">Отмена</button>
+  </div>
+</div>
 
+<script>
+const TON_WALLET = "UQC1emQXtpvdSFImeZhWn_uqKslCNaRinzIwm22bCFb5cQ4z";
+const TON_TO_BC = 55;
+
+function openTonModal() {
+  document.getElementById('ton-modal').style.display = 'flex';
+}
+
+function payWithTon() {
+  const amount = parseFloat(document.getElementById('ton-amount').value) || 0;
+  if (amount <= 0) { alert('Введи сумму больше 0'); return; }
+  const url = `ton://transfer/${TON_WALLET}?amount=${Math.round(amount * 1e9)}`;
+  window.open(url, '_blank');
+  alert(`Открыт кошелёк на ${amount} TON.\nОплати и нажми «Я оплатил».`);
+}
+
+function confirmTonPayment() {
+  const amount = parseFloat(document.getElementById('ton-amount').value) || 0;
+  if (amount <= 0) { alert('Введи сумму больше 0'); return; }
+  const bc = Math.floor(amount * TON_TO_BC);
+  bal += bc;
+  save();
+  renderProfile();
+  document.getElementById('ton-modal').style.display = 'none';
+  alert(`Начислено +${bc} BC за ${amount} TON!`);
+}
+  </script>
   
 </body>
 </html>
