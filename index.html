@@ -349,7 +349,7 @@ const P = {
 function d(item, price, chance) { return { ...item, price, chance }; }
 
 const casesDB = [
-  { name: "Ежедневный кейс", price: 0, maxOpen: 1, daily24h: true, art: getCaseArt('#2563eb', '#1e3a8a', '24 ЧАСА'), drops: [d(P.med,1,50), d(P.rem,2,26), d(P.bc3,3,23), d(P.scoot,8,1)] },
+{ name: "Ежедневный кейс", price: 0, maxOpen: 1, daily24h: true, art: `<img src="https://i.ibb.co/WNsqkcQ6/IMG-20261230-134547-800.jpg" alt="Ежедневный кейс" style="width:100%;height:100%;object-fit:contain;border-radius:8px;">`, drops: [d(P.med,1,50), d(P.rem,2,26), d(P.bc3,3,23), d(P.scoot,8,1)] },
   { name: "Кейс Новичка", price: 20, maxOpen: 10, art: getCaseArt('#16a34a', '#14532d', '20 BC'), drops: [d(P.med,1,35), d(P.rem,3,25), d(P.bc10,10,20), d(P.zaz,35,12), d(P.vaz,65,6), d(P.m3,100,2)] },
   { name: "Кейс Бомжа", price: 50, maxOpen: 10, art: getCaseArt('#a16207', '#451a03', '50 BC'), drops: [d(P.vipS,1,2), d(P.bc18,18,10), d(P.bc36,36,40), d(P.bc60,60,23), d(P.bc100,100,3), d(P.bc300,300,0.1)] },
   { name: "Кейс Таксиста", price: 80, maxOpen: 10, art: getCaseArt('#eab308', '#713f12', '80 BC'), drops: [d(P.bc18,18,40), d(P.zaz,35,30), d(P.vaz,65,18), d(P.priora,140,9), d(P.k5,250,3)] },
