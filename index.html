@@ -744,26 +744,7 @@ function openOut(i) {
   document.getElementById('out-modal').style.display = 'flex';
 }
 
-function confirmOut() {
-  const nick = document.getElementById('br-nick').value.trim();
-  const srv = document.getElementById('br-srv').value;
-  if (!nick) return alert('Введи свой Nick_Name!');
 
-  if (outMode === 'bc') {
-    const amount = parseInt(document.getElementById('out-bc-input').value) || 0;
-    if (amount <= 0 || amount > bal) return alert('Некорректная сумма BC для вывода!');
-    bal -= amount;
-    save();
-    renderProfile();
-    alert(`Заявка на вывод ${amount} BC отправлена! Донат поступит на аккаунт ${nick} (сервер ${srv}).`);
-  } else {
-    alert(`Предмет "${inv[outIdx].name}" отправлен игроку ${nick} на сервер ${srv}! Проверьте /car в игре.`);
-    inv.splice(outIdx, 1);
-    save();
-    renderInv();
-  }
-  document.getElementById('out-modal').style.display = 'none';
-}
 function renderUpgrade() {
   if (uSpinning) return;
   const uInv = document.getElementById('u-inv');
