@@ -929,49 +929,7 @@ save();
 renderCases();
 </script>
 
-<script>
-(function () {
-  const tg = window.Telegram && Telegram.WebApp;
-  const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-  if (user && user.id) {
-    if (localStorage.getItem('br_user_id') !== String(user.id)) {
-      localStorage.setItem('br_user_id', String(user.id));
-      localStorage.setItem('br_user_name', user.first_name || 'Игрок');
-      location.reload();
-    }
-  } else if (!localStorage.getItem('br_user_id')) {
-    const id = prompt('Открой сайт через бота, чтобы войти по Telegram.\nЛибо введи свой Telegram ID (число):');
-    if (id) {
-      localStorage.setItem('br_user_id', String(id));
-      location.reload();
-    }
-  }
-})();
-</script>
-  <script>
-(function () {
-  const SUPPORT = 'BrCasespoder';
-  function hook() {
-    document.querySelectorAll('button').forEach(function (b) {
-      if (b.textContent.indexOf('Вывести') !== -1 && !b.dataset.outHook) {
-        b.dataset.outHook = '1';
-        const nb = b.cloneNode(true);
-        b.replaceWith(nb);
-        nb.addEventListener('click', function (e) {
-          e.stopImmediatePropagation();
-          if (typeof bal === 'number' && bal < 100) return alert('Минимум для вывода — 100 BC. У вас ' + bal + ' BC.');
-          const text = 'Здравствуйте! Хочу вывести BC.\nМой ID: ' + (localStorage.getItem('br_user_id') || 'неизвестен') + '\nБаланс: ' + (typeof bal === 'number' ? bal : '?') + ' BC';
-          try { navigator.clipboard.writeText(text); } catch (err) {}
-          alert('Заявки на вывод принимает поддержка.\nНапишите в Telegram: @' + SUPPORT + '\nТекст заявки скопирован — вставьте его в чат.');
-          window.open('https://t.me/' + SUPPORT, '_blank');
-        }, true);
-      }
-    });
-  }
-  hook();
-  setTimeout(hook, 500);
-})();
-  </script>
+
 <div class="modal ton-modal" id="ton-modal">
   <div class="modal-card">
     <h3 style="color:#0088cc; margin-bottom:8px;">💎 Пополнение через TON</h3>
